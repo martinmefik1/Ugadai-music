@@ -90,17 +90,17 @@ function humRevealToSinger(){
 function humPassToGuesser(){
  humStage=2;$("humStep").textContent="Шаг 2 · Угадывает следующий участник";$("humPrompt").textContent=current.receiver+", что это за песня?";$("humDescription").textContent="Послушай, как её напевает "+current.owner+", и введи свой ответ. Исполнитель не должен подсказывать.";
  $("humAnswer").value="";$("humAnswer").classList.remove("hidden");$("humAnswer").focus();
- humSetActions([{label:"Угадал!",primary:true,run:()=>humResolve(true)},{label:"Не угадал",run:()=>humResolve(false)}]);
+ humSetActions([{label:"Угадал!",primary:true,run:humConfirmGuess},{label:"Не угадал",run:()=>humResolve(false)}]);
 }
-function humSubmit(){const answer=$("humAnswer").value.trim();if(!answer)return toast("Введи свой вариант ответа");humResolve(true)}
+function humConfirmGuess(){if(!$("humAnswer").value.trim())return toast("Сначала введи свой вариант ответа");humResolve(true)}
 function humResolve(guessed){
  if(locked)return;locked=true;
- if(guessed)scores[current.owner]=(scores[current.owner]||0)+1;
+ if(guessed)scores[current.receiver]=(scores[current.receiver]||0)+1;
  history.push({owner:current.owner,title:current.title,artist:current.artist,by:guessed?current.receiver:null,kind:"Напевал следующему"});
  renderScores();renderHistory();$("humAnswer").classList.add("hidden");
  $("humStep").textContent=guessed?"Угадано! +1 исполнителю":"Песня раскрыта";
- $("humPrompt").textContent=current.title;$("humDescription").textContent="Исполнитель: "+current.artist+". "+(guessed?current.receiver+" угадал(а)! Балл получает "+current.owner+".":" "+current.receiver+" не угадал(а). На этот раз без баллов.");
- $("roundInfo").textContent=guessed?current.owner+" получает 1 балл":"Без баллов";
+ $("humPrompt").textContent=current.title;$("humDescription").textContent="Исполнитель: "+current.artist+". "+(guessed?current.receiver+" угадал(а)! +1 балл ему/ей+".":" "+current.receiver+" не угадал(а). На этот раз без баллов.");
+ $("roundInfo").textContent=guessed?current.receiver+" получает 1 балл":"Без баллов";
  humSetActions([{label:"Следующая пара →",primary:true,run:()=>{turnIndex++;nextHumTurn()}}]);
 }
 \nfunction start(){if(active)return;if(players.length<2)return toast("Добавь минимум двух участников");gameMode=$("modeSelect").value;document.body.classList.add("show-game");document.body.classList.remove("finished");$("category").value=$("setupCategory").value;sessionId++;active=true;locked=false;turnIndex=0;turnOrder=shuffle(players);trackQueue=shuffle(pool());history=[];players.forEach(p=>scores[p]=0);renderScores();renderHistory();$("summary").classList.add("hidden");$("finishBtn").disabled=false;$("startBtn").disabled=true;$("startBtn").textContent="Игра идёт";$("category").disabled=true;$("modeSelect").disabled=true;if(gameMode==="hum"){ $("stage").classList.add("hidden");$("humStage").classList.remove("hidden");$("actions").classList.add("hidden");$("playBtn").disabled=true;nextHumTurn()}else{$("stage").classList.remove("hidden");$("humStage").classList.add("hidden");$("actions").classList.remove("hidden");nextTurn()}}
