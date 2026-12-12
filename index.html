@@ -99,7 +99,7 @@ function humResolve(guessed){
  history.push({owner:current.owner,title:current.title,artist:current.artist,by:guessed?current.receiver:null,kind:"Напевал следующему"});
  renderScores();renderHistory();$("humAnswer").classList.add("hidden");
  $("humStep").textContent=guessed?"Угадано! +1 исполнителю":"Песня раскрыта";
- $("humPrompt").textContent=current.title;$("humDescription").textContent="Исполнитель: "+current.artist+". "+(guessed?current.receiver+" угадал(а)! +1 балл ему/ей+".":" "+current.receiver+" не угадал(а). На этот раз без баллов.");
+ $("humPrompt").textContent=current.title;$("humDescription").textContent="Исполнитель: "+current.artist+". "+(guessed?current.receiver+" угадал(а)! +1 балл ему/ей.":" "+current.receiver+" не угадал(а). На этот раз без баллов.");
  $("roundInfo").textContent=guessed?current.receiver+" получает 1 балл":"Без баллов";
  humSetActions([{label:"Следующая пара →",primary:true,run:()=>{turnIndex++;nextHumTurn()}}]);
 }
